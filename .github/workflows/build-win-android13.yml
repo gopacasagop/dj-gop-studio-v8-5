@@ -22,15 +22,15 @@ jobs:
         run: npm install
 
       - name: Build Windows EXE
-        run: npx electron-builder --win --x64
+        run: npx electron-builder --win --x64 --publish never
 
       - name: Upload Windows EXE artifact
         uses: actions/upload-artifact@v4
         with:
           name: windows-exe
           path: |
+            dist-win/*.exe
             dist/*.exe
-            release/*.exe
 
   build-android:
     runs-on: ubuntu-latest
@@ -44,26 +44,34 @@ jobs:
           distribution: "temurin"
           java-version: "17"
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies and sync web assets
+        run: |
+          npm install
+          if [ -d "www" ]; then
+            mkdir -p android/app/src/main/assets/public
+            cp -r www/* android/app/src/main/assets/public/
+          fi
 
       - name: Build Android APK
         run: |
-          for dir in "android" "android-13-project"; do
-            if [ -d "$dir" ]; then
-              cd "$dir"
-              if [ -f "gradlew" ]; then
-                chmod +x gradlew && ./gradlew assembleDebug
-              else
-                gradle assembleDebug || gradle wrapper --gradle-version 8.2 && ./gradlew assembleDebug
-              fi
-              break
-            fi
-          done
+          cd android
+          if [ -f "gradlew" ]; then
+            chmod +x gradlew
+            ./gradlew assembleDebug
+          else
+            gradle wrapper --gradle-version 8.2
+            chmod +x gradlew
+            ./gradlew assembleDebug
+          fi
 
       - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: android-apk
           path: |
-            **/*.apk
+            android/app/build/outputs/apk/**/*.apk
