@@ -59,14 +59,25 @@ jobs:
 
       - name: Build Android APK
         run: |
+          cat << 'EOF' > /tmp/fix-kotlin.gradle
+          allprojects {
+            configurations.all {
+              resolutionStrategy {
+                force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+                force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+                force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+              }
+            }
+          }
+          EOF
           cd android
           if [ -f "gradlew" ]; then
             chmod +x gradlew
-            ./gradlew assembleDebug
+            ./gradlew --init-script /tmp/fix-kotlin.gradle assembleDebug
           else
             gradle wrapper --gradle-version 8.7
             chmod +x gradlew
-            ./gradlew assembleDebug
+            ./gradlew --init-script /tmp/fix-kotlin.gradle assembleDebug
           fi
 
       - name: Upload Android APK artifact
