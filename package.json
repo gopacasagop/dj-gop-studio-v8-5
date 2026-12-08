@@ -1,0 +1,60 @@
+{
+  "name": "dj-gop-ovidiu-studio-profesional",
+  "version": "8.5.0",
+  "description": "DJ GOP Ovidiu Studio Profesional v8.5 — Consola Profesionala de Mixare si Readare Audio",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable --x64",
+    "cap:sync": "npx cap sync android"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2"
+  },
+  "build": {
+    "appId": "ro.djgop.studio.profesional",
+    "productName": "DJ GOP Ovidiu Studio Profesional",
+    "directories": {
+      "output": "dist-win"
+    },
+    "files": [
+      "electron-main.js",
+      "preload.js",
+      "index.html",
+      "manifest.webmanifest",
+      "sw.js",
+      "Code_Generated_Image_2.png",
+      "icoana-lansare.png",
+      "icon.ico"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

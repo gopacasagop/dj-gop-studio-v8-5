@@ -1,0 +1,13 @@
+{
+  "appId": "ro.djgop.studio.profesional",
+  "appName": "DJ GOP Ovidiu Studio Profesional",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

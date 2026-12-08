@@ -1,0 +1,29 @@
+{
+  "name": "DJ GOP Ovidiu Studio Profesional",
+  "short_name": "DJ GOP Studio",
+  "description": "Consolă Profesională de Mixare și Redare Audio — Windows & Android 13+",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "categories": [
+    "music",
+    "entertainment",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "Code_Generated_Image_2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "Code_Generated_Image_2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
