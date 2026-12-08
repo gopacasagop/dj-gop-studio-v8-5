@@ -17,7 +17,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
 
       - name: Install dependencies
         run: npm install
@@ -45,13 +44,22 @@ jobs:
           distribution: "temurin"
           java-version: "17"
 
-      - name: Grant execute permission to gradlew
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build Android APK
         run: |
-          if [ -d "android" ]; then
-            cd android && chmod +x gradlew && ./gradlew assembleDebug
-          elif [ -d "android-13-project" ]; then
-            cd android-13-project && chmod +x gradlew && ./gradlew assembleDebug
-          fi
+          for dir in "android" "android-13-project"; do
+            if [ -d "$dir" ]; then
+              cd "$dir"
+              if [ -f "gradlew" ]; then
+                chmod +x gradlew && ./gradlew assembleDebug
+              else
+                gradle assembleDebug || gradle wrapper --gradle-version 8.2 && ./gradlew assembleDebug
+              fi
+              break
+            fi
+          done
 
       - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4
